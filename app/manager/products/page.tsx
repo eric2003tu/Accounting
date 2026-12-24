@@ -1,10 +1,12 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React from 'react';
 import Link from 'next/link';
 import { Building2, Boxes, Package, AlertTriangle, TrendingUp, DollarSign, Plus } from 'lucide-react';
-import StatCard from '@/app/components/manager/StatCard';
-import DataTable from '@/app/components/manager/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import ProductEditModal from '@/app/components/products/ProductEditModal';
 import { buildProductColumns, buildProductFilters } from '@/app/components/products/productTableConfig';
@@ -16,7 +18,7 @@ const managerBusinessId = 1;
 const managerBusiness = adminBusinesses.find((business) => business.id === managerBusinessId);
 
 function money(value: number) {
-  return `$${value.toFixed(2)}`;
+  return formatMoney(value);
 }
 
 function percent(value: number) {

@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FileText, Download, BadgeCheck, CalendarClock, BookText, Scale, Wallet, Building2, BookOpen } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
-import { reportButtons } from './reportData';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import { reportButtons } from '@/app/lib/reportData';
 import reportsClient from '@/app/lib/clients/reportsClient';
 import businessClient from '@/app/lib/clients/businessClient';
 
@@ -76,7 +76,7 @@ export default function ReportsPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading reports" subtitle="Preparing reports and business context for your dashboard." />;
+    return <BrandLoadingScreen title="Loading reports" />;
   }
 
   const selectedBusiness =

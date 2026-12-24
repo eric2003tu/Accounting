@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import ReportDetailView from '@/app/components/dashboard/ReportDetailView';
+import ReportDetailView from '@/app/components/workspace/ReportDetailView';
 import { reportsClient, businessClient } from '@/app/lib/apiClients';
 
 export default function ReportDetailPage() {
@@ -66,7 +66,7 @@ export default function ReportDetailPage() {
   }, [reportId, router]);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading report" subtitle="Fetching the report detail and linked business context." />;
+    return <BrandLoadingScreen title="Loading report" />;
   }
 
   if (error || !report) {

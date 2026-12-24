@@ -1,5 +1,7 @@
 'use client';
 
+import { formatNumber } from '@/app/lib/format';
+
 import React, { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -483,19 +485,19 @@ export default function AddExpensePage() {
               <div className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
                 <span className="text-slate-300">Net amount</span>
                 <span className="font-semibold text-white">
-                  {currency} {netAmount.toFixed(2)}
+                  {currency} {formatNumber(netAmount, 2)}
                 </span>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
                 <span className="text-slate-300">Tax amount</span>
                 <span className="font-semibold text-white">
-                  {currency} {taxAmount.toFixed(2)}
+                  {currency} {formatNumber(taxAmount, 2)}
                 </span>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-emerald-500/20 px-4 py-3">
                 <span className="text-emerald-100">Total expense</span>
                 <span className="font-bold text-emerald-50">
-                  {currency} {totalWithTax.toFixed(2)}
+                  {currency} {formatNumber(totalWithTax, 2)}
                 </span>
               </div>
             </div>

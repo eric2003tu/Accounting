@@ -14,9 +14,9 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import StatCard from '@/app/components/manager/StatCard';
-import DataTable from '@/app/components/manager/DataTable';
-import SimpleChart from '@/app/components/manager/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { adminBusinesses } from '@/app/admin/data/adminDirectoryData';
 
 const managerBusinessId = 1;

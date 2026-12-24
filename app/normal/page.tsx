@@ -14,11 +14,11 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
-import QuickActionButton from '@/app/components/dashboard/QuickActionButton';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
-import StatCard from '@/app/components/dashboard/StatCard';
-import SummaryCard from '@/app/components/dashboard/SummaryCard';
-import TransactionCard from '@/app/components/dashboard/TransactionCard';
+import QuickActionButton from '@/app/components/workspace/QuickActionButton';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import SummaryCard from '@/app/components/workspace/SummaryCard';
+import TransactionCard from '@/app/components/workspace/TransactionCard';
 import { useNotifications } from '@/app/notifications/useNotifications';
 
 type ActivityItem = {

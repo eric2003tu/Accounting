@@ -1,5 +1,7 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { useMemo, useState } from 'react';
 import { purchasesClient } from '@/app/lib/apiClients';
 import Link from 'next/link';
@@ -38,7 +40,7 @@ const receiveStatuses: ReceiveStatus[] = ['Pending', 'Partially Received', 'Rece
 const paymentMethods = ['Cash', 'Bank Transfer', 'Mobile Money', 'Credit Card', 'Cheque', 'Credit', 'Other'];
 
 function money(value: number) {
-  return `$${value.toFixed(2)}`;
+  return formatMoney(value);
 }
 
 function toNumber(value: string) {

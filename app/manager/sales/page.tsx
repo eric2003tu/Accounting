@@ -36,7 +36,7 @@ export default function SalesPage() {
     : [];
 
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading sales" subtitle="Preparing sales records for your assigned business." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading sales" />}>
       <SalesBoard
         role="manager"
         routeBase="/manager/sales"

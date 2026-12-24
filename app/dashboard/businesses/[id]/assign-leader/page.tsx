@@ -144,7 +144,7 @@ export default function AssignLeaderPage() {
     : null;
 
   // Loading / error guards
-  if (loading) return <BrandLoadingScreen title="Loading assignment" subtitle="Fetching the business, users, and current owner access." />;
+  if (loading) return <BrandLoadingScreen title="Loading assignment" />;
   if (fetchError) return (
     <div className="rounded-xl border border-red-200 bg-red-50 p-4">
       <p className="text-sm font-semibold text-red-900">{fetchError}</p>

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { businessClient, usersClient } from '@/app/lib/apiClients';
 
 function money(value: number) {
@@ -110,10 +110,7 @@ export default function DashboardBusinessDetailPage() {
 
   if (loading) {
     return (
-      <BrandLoadingScreen
-        title="Loading business"
-        subtitle="Fetching business profile and related records."
-      />
+      <BrandLoadingScreen title="Loading business" />
     );
   }
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { LucideIcon, ChevronRight } from 'lucide-react';
+import { ChevronRight, type LucideIcon } from 'lucide-react';
+import { formatDate, formatMoney } from '@/app/lib/format';
 
 interface TransactionCardProps {
   icon: LucideIcon;
@@ -14,61 +15,41 @@ interface TransactionCardProps {
   onClick?: () => void;
 }
 
-export default function TransactionCard({
-  icon: Icon,
-  category,
-  description,
-  amount,
-  date,
-  type,
-  className = '',
-  onClick,
-}: TransactionCardProps) {
+/** One journal line: money in is a green debit to cash, money out a red credit. */
+export default function TransactionCard({ icon: Icon, category, description, amount, date, type, className = '', onClick }: TransactionCardProps) {
   const isIncome = type === 'income';
-  const bgColor = isIncome ? 'bg-emerald-50' : 'bg-slate-50';
-  const textColor = isIncome ? 'text-emerald-600' : 'text-slate-700';
-  const amountColor = isIncome ? 'text-emerald-600' : 'text-slate-900';
-  const iconBgColor = isIncome
-    ? 'bg-emerald-100 text-emerald-600'
-    : 'bg-slate-100 text-slate-600';
+  const Wrapper = onClick ? 'button' : 'div';
 
   return (
-    <div
+    <Wrapper
+      type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`flex items-center gap-4 rounded-lg border border-slate-200 ${bgColor} p-4 transition-all duration-200 ${
-        onClick ? 'cursor-pointer hover:shadow-md hover:scale-102' : ''
-      } ${className}`}
+      className={`group relative flex w-full items-center gap-4 overflow-hidden rounded-xl border border-ink-200 bg-white px-4 py-3.5 text-left transition-all duration-200 hover:border-ink-300 hover:shadow-[0_14px_30px_-20px_rgba(12,19,16,0.5)] ${className}`}
     >
-      {/* Icon */}
-      <div className={`flex-shrink-0 rounded-lg p-3 ${iconBgColor}`}>
-        <Icon className="h-6 w-6" />
-      </div>
+      <span className={`absolute inset-y-0 left-0 w-1 ${isIncome ? 'bg-ledger-500' : 'bg-debit-500'} origin-top transition-transform duration-300 group-hover:scale-y-100 scale-y-50`} />
+      <span className={`grid h-10 w-10 flex-none place-items-center rounded-xl ${isIncome ? 'bg-ledger-50 text-ledger-700' : 'bg-debit-50 text-debit-600'}`}>
+        <Icon className="h-5 w-5" />
+      </span>
 
-      {/* Content */}
-      <div className="flex-1 min-w-0">
+      <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-semibold text-slate-900">{category}</p>
-          <span className={`text-xs font-medium ${textColor} bg-white/50 px-2 py-1 rounded`}>
-            {type === 'income' ? '+' : '-'}
+          <p className="text-sm font-semibold text-ink-900">{category}</p>
+          <span className={`rounded px-1.5 py-px font-mono text-[10px] font-semibold uppercase tracking-wider ${isIncome ? 'bg-ledger-50 text-ledger-700' : 'bg-debit-50 text-debit-700'}`}>
+            {isIncome ? 'Dr' : 'Cr'}
           </span>
         </div>
-        <p className="text-xs text-slate-500 truncate">{description}</p>
+        <p className="truncate text-xs text-ink-500">{description}</p>
       </div>
 
-      {/* Amount and Date */}
-      <div className="flex flex-col items-end gap-1">
-        <p className={`text-base font-bold ${amountColor}`}>
-          {isIncome ? '+' : '-'}${amount.toFixed(2)}
+      <div className="flex flex-none flex-col items-end gap-0.5">
+        <p className={`figures font-mono text-sm font-semibold ${isIncome ? 'text-ledger-700' : 'text-debit-600'}`}>
+          {isIncome ? '+' : '−'}
+          {formatMoney(Math.abs(amount))}
         </p>
-        <p className="text-xs text-slate-500">{date}</p>
+        <p className="font-mono text-[11px] text-ink-400">{formatDate(date)}</p>
       </div>
 
-      {/* Chevron */}
-      {onClick && (
-        <div className="flex-shrink-0 text-slate-400">
-          <ChevronRight className="h-5 w-5" />
-        </div>
-      )}
-    </div>
+      {onClick && <ChevronRight className="h-4 w-4 flex-none text-ink-300 transition-transform group-hover:translate-x-0.5 group-hover:text-ink-600" />}
+    </Wrapper>
   );
 }

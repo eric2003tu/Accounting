@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Building2, CircleDollarSign, TrendingUp, AlertTriangle, Plus } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import { businessClient } from '@/app/lib/apiClients';
 
@@ -67,7 +67,7 @@ export default function BusinessesPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading businesses" subtitle="Preparing your portfolio overview and business records." />;
+    return <BrandLoadingScreen title="Loading businesses" />;
   }
 
   function money(value: number) {

@@ -1,11 +1,13 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, Boxes, Package, AlertTriangle, TrendingUp, DollarSign, Plus } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
 import ProductEditModal from '@/app/components/products/ProductEditModal';
@@ -18,7 +20,7 @@ const currentOwnerId = 5;
 // ownerBusinesses will be loaded at runtime
 
 function money(value: number) {
-  return `$${value.toFixed(2)}`;
+  return formatMoney(value);
 }
 
 function percent(value: number) {
@@ -255,7 +257,7 @@ function ProductsPageContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading products" subtitle="Preparing your product catalog and inventory view." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading products" />}>
       <ProductsPageContent />
     </Suspense>
   );

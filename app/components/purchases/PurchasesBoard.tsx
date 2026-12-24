@@ -1,5 +1,7 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -14,8 +16,8 @@ import {
   Truck,
   Plus,
 } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import { fetchPurchasesByBusiness, type PurchaseRecord } from '@/app/lib/purchasesData';
 import { buildPurchaseColumns, buildPurchaseFilters } from './purchasesTableConfig';
@@ -36,7 +38,7 @@ type PurchasesBoardProps = {
 };
 
 function money(value: number) {
-  return `$${value.toFixed(2)}`;
+  return formatMoney(value);
 }
 
 function percent(value: number) {

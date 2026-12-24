@@ -11,8 +11,8 @@ import {
   Plus,
 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/manager/StatCard';
-import DataTable from '@/app/components/manager/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import businessClient from '@/app/lib/clients/businessClient';
 import usersClient from '@/app/lib/clients/usersClient';
@@ -96,7 +96,7 @@ export default function DashboardBusinessesPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading businesses" subtitle="Preparing your assigned business portfolio." />;
+    return <BrandLoadingScreen title="Loading businesses" />;
   }
 
   const totalRevenue = businesses.reduce((sum, row) => sum + row.monthlyRevenue, 0);

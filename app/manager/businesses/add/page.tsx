@@ -57,7 +57,7 @@ export default function AddBusinessPage() {
             Back to My Businesses
           </Link>
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Create a New Business</h1>
-          <p className="text-sm text-slate-600 sm:text-base">Only CreateBusinessDto fields are accepted by this form.</p>
+          <p className="text-sm text-slate-600 sm:text-base">Start with the basics. Once the business is set up you can record sales, purchases and expenses against it.</p>
         </div>
       </section>
 
@@ -83,7 +83,7 @@ export default function AddBusinessPage() {
               type="email"
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
-              placeholder="eric@gmail.com"
+              placeholder="hello@yourbusiness.com"
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200"
             />
           </label>
@@ -94,7 +94,7 @@ export default function AddBusinessPage() {
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="0783687408"
+              placeholder="+250 7XX XXX XXX"
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200"
             />
           </label>

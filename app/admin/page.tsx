@@ -9,9 +9,9 @@ import {
   CircleDollarSign,
   Building2,
 } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { businessClient } from '@/app/lib/apiClients';
 import type { DashboardStatCard, PortfolioDashboardDto } from '@/app/lib/clients/businessClient';
 
@@ -102,7 +102,7 @@ export default function AdminOverviewPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading admin console" subtitle="Preparing platform controls and metrics." />;
+    return <BrandLoadingScreen title="Loading admin console" />;
   }
 
   const recentActivity: AdminActivityRow[] = dashboard.recent_transactions.map((item, index) => ({
@@ -142,7 +142,7 @@ export default function AdminOverviewPage() {
 
       {!loadError && !dashboard.stat_cards.length && !dashboard.revenue_trend.length && !dashboard.cashflow_trend.length && (
         <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-          No live admin dashboard metrics were returned by the API.
+          There is no platform activity to show yet.
         </div>
       )}
 
@@ -169,7 +169,7 @@ export default function AdminOverviewPage() {
 
       <DataTable
         title="Recent Platform Transactions"
-        description="Live transactions returned by the admin dashboard endpoint"
+        description="The latest activity across the platform"
         data={recentActivity}
         fileName="admin-transactions"
         columns={[

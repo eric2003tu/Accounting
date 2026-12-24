@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { Plug, Link2, AlertTriangle } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const integrations = [
   { id: 1, service: 'Slack', environment: 'Production', status: 'Healthy', sync: '2 min ago', owner: 'Platform Team' },

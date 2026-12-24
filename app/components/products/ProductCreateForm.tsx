@@ -1,5 +1,7 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { useMemo, useState } from 'react';
 import { productsClient } from '@/app/lib/apiClients';
 import Link from 'next/link';
@@ -151,7 +153,7 @@ export default function ProductCreateForm({
     }
   };
 
-  const money = (value: number) => `$${value.toFixed(2)}`;
+  const money = formatMoney;
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);

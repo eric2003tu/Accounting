@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { UserCog, KeyRound, ShieldCheck } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const roles = [
   { id: 1, role: 'Owner', members: 2, permissions: 42, risk: 'Critical', lastUpdated: '2026-04-08' },

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { LucideIcon } from 'lucide-react';
+import { type LucideIcon } from 'lucide-react';
 
 interface QuickActionButtonProps {
   icon: LucideIcon;
@@ -12,30 +12,23 @@ interface QuickActionButtonProps {
   className?: string;
 }
 
-export default function QuickActionButton({
-  icon: Icon,
-  label,
-  description,
-  onClick,
-  variant = 'secondary',
-  className = '',
-}: QuickActionButtonProps) {
-  const bgColor =
-    variant === 'primary'
-      ? 'bg-green-500 hover:bg-green-600'
-      : 'bg-slate-100 hover:bg-slate-200';
-  const textColor = variant === 'primary' ? 'text-white' : 'text-slate-900';
-
+export default function QuickActionButton({ icon: Icon, label, description, onClick, variant = 'secondary', className = '' }: QuickActionButtonProps) {
+  const primary = variant === 'primary';
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`flex flex-col items-center gap-2 rounded-lg p-4 transition-all duration-200 ${bgColor} ${textColor} ${className}`}
+      className={`group flex flex-col items-center gap-2 rounded-2xl border p-4 text-center transition-all duration-300 ease-ledger hover:-translate-y-0.5 ${
+        primary
+          ? 'border-ledger-800 bg-ledger-800 text-paper hover:bg-ledger-700 hover:shadow-[0_16px_30px_-18px_rgba(14,63,43,0.8)]'
+          : 'border-ink-200 bg-white text-ink-900 hover:border-ledger-200 hover:bg-ledger-50'
+      } ${className}`}
     >
-      <Icon className="h-6 w-6" />
-      <div className="text-center">
-        <p className="text-sm font-semibold">{label}</p>
-        {description && <p className="text-xs opacity-75 mt-1">{description}</p>}
-      </div>
+      <Icon className={`h-6 w-6 transition-transform duration-300 group-hover:scale-110 ${primary ? 'text-gold-300' : 'text-ledger-600'}`} />
+      <span>
+        <span className="block text-sm font-semibold">{label}</span>
+        {description && <span className="mt-1 block text-xs opacity-75">{description}</span>}
+      </span>
     </button>
   );
 }

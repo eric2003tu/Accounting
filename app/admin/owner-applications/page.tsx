@@ -12,8 +12,8 @@ import {
   ThumbsUp,
 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import DataTable, { type Column, type TableFilter } from '@/app/components/dashboard/DataTable';
-import StatCard from '@/app/components/dashboard/StatCard';
+import DataTable, { type Column, type TableFilter } from '@/app/components/workspace/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
 import { businessClient } from '@/app/lib/apiClients';
 import type { OwnerApplicationDto } from '@/app/lib/clients/businessClient';
 
@@ -267,7 +267,7 @@ export default function OwnerApplicationsPage() {
   ];
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading owner applications" subtitle="Fetching the approval queue from the backend." />;
+    return <BrandLoadingScreen title="Loading owner applications" />;
   }
 
   return (

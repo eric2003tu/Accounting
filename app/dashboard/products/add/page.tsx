@@ -46,7 +46,7 @@ function AddProductPageContent() {
 
 export default function AddProductPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading product form" subtitle="Preparing the product entry form and catalog data." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading product form" />}>
       <AddProductPageContent />
     </Suspense>
   );

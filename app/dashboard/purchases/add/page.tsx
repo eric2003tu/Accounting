@@ -48,7 +48,7 @@ function AddPurchasePageContent() {
 
 export default function AddPurchasePage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading purchase form" subtitle="Preparing the purchase entry form and business list." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading purchase form" />}>
       <AddPurchasePageContent />
     </Suspense>
   );

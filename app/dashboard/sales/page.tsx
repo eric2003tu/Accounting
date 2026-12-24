@@ -34,7 +34,7 @@ export default function SalesPage() {
     return () => { mounted = false; };
   }, []);
 
-  if (loading) return <BrandLoadingScreen title="Loading sales" subtitle="Preparing sales records for the selected business." />;
+  if (loading) return <BrandLoadingScreen title="Loading sales" />;
 
   return (
     <SalesBoard

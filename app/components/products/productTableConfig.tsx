@@ -1,5 +1,7 @@
 'use client';
 
+import { formatMoney, formatNumber } from '@/app/lib/format';
+
 import React from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { ProductRecord } from '@/app/lib/productsData';
@@ -82,7 +84,7 @@ export const buildProductColumns = ({
     align: 'right',
     render: (value, row) => (
       <span>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },
@@ -92,7 +94,7 @@ export const buildProductColumns = ({
     align: 'right',
     render: (value, row) => (
       <span>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },
@@ -112,13 +114,13 @@ export const buildProductColumns = ({
     key: 'cogsToDate',
     label: 'COGS (YTD)',
     align: 'right',
-    render: (value) => <span className="font-semibold text-red-600">${value.toFixed(2)}</span>,
+    render: (value) => <span className="font-semibold text-red-600">{formatMoney(value)}</span>,
   },
   {
     key: 'revenueToDate',
     label: 'Revenue (YTD)',
     align: 'right',
-    render: (value) => <span className="font-semibold text-green-600">${value.toFixed(2)}</span>,
+    render: (value) => <span className="font-semibold text-green-600">{formatMoney(value)}</span>,
   },
   {
     key: 'currency',
@@ -128,7 +130,7 @@ export const buildProductColumns = ({
       const grossProfit = row.revenueToDate - row.cogsToDate;
       return (
         <span className={grossProfit >= 0 ? 'font-semibold text-green-600' : 'font-semibold text-red-600'}>
-          ${grossProfit.toFixed(2)}
+          {formatMoney(grossProfit)}
         </span>
       );
     },
@@ -147,13 +149,13 @@ export const buildProductColumns = ({
     key: 'currency',
     label: 'Inventory Value',
     align: 'right',
-    render: (_value, row) => <span className="font-semibold text-slate-900">${(row.stockQuantity * row.unitCost).toFixed(2)}</span>,
+    render: (_value, row) => <span className="font-semibold text-slate-900">{formatMoney(row.stockQuantity * row.unitCost)}</span>,
   },
   {
     key: 'currency',
     label: 'Potential Revenue',
     align: 'right',
-    render: (_value, row) => <span className="font-semibold text-green-700">${(row.stockQuantity * row.unitPrice).toFixed(2)}</span>,
+    render: (_value, row) => <span className="font-semibold text-green-700">{formatMoney(row.stockQuantity * row.unitPrice)}</span>,
   },
   { key: 'valuationMethod', label: 'Valuation' },
   { key: 'warehouse', label: 'Warehouse' },

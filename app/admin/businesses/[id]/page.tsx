@@ -16,7 +16,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import businessClient from '@/app/lib/clients/businessClient';
 import usersClient from '@/app/lib/clients/usersClient';
 import { useEffect, useState } from 'react';
@@ -92,7 +92,7 @@ export default function AdminBusinessDetailPage() {
     return <div className="text-slate-600">Invalid business id.</div>;
   }
 
-  if (loading) return <BrandLoadingScreen title="Loading business details" subtitle="Fetching admin business records and ownership data." />;
+  if (loading) return <BrandLoadingScreen title="Loading business details" />;
 
   if (error || !business) {
     return (

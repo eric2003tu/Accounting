@@ -1,13 +1,15 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, Plus, DollarSign, BadgeCheck, Clock3 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { businessClient } from '@/app/lib/apiClients';
 const currentOwnerId = 5;
 
@@ -256,20 +258,20 @@ function ExpensesPageContent() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard
           title="Total Expenses"
-          value={`$${totalExpenses.toFixed(2)}`}
+          value={formatMoney(totalExpenses)}
           description="This period"
           icon={DollarSign}
           trend={{ value: 8, isPositive: false }}
         />
         <StatCard
           title="Completed"
-          value={`$${completedExpenses.toFixed(2)}`}
+          value={formatMoney(completedExpenses)}
           description="Paid"
           icon={BadgeCheck}
         />
         <StatCard
           title="Pending"
-          value={`$${pendingExpenses.toFixed(2)}`}
+          value={formatMoney(pendingExpenses)}
           description="Due soon"
           icon={Clock3}
         />
@@ -336,7 +338,7 @@ function ExpensesPageContent() {
                 key: 'amount',
                 label: 'Amount',
                 align: 'right',
-                render: (value) => <span className="text-red-600 font-bold">-${value.toFixed(2)}</span>,
+                render: (value) => <span className="text-red-600 font-bold">-{formatMoney(value)}</span>,
               },
               {
                 key: 'status',
@@ -388,8 +390,8 @@ function ExpensesPageContent() {
           items={[
             { label: 'Highest', value: '$2,500.00', color: 'text-red-600' },
             { label: 'Average', value: '$591.70', color: 'text-slate-900' },
-            { label: 'Pending', value: `$${pendingExpenses.toFixed(2)}`, color: 'text-amber-600' },
-            { label: 'Total', value: `$${totalExpenses.toFixed(2)}`, color: 'text-red-600' },
+            { label: 'Pending', value: formatMoney(pendingExpenses), color: 'text-amber-600' },
+            { label: 'Total', value: formatMoney(totalExpenses), color: 'text-red-600' },
           ]}
           footer="Updated today"
         /> */}
@@ -400,7 +402,7 @@ function ExpensesPageContent() {
 
 export default function ExpensesPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading expenses" subtitle="Preparing expense records for the selected business." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading expenses" />}>
       <ExpensesPageContent />
     </Suspense>
   );

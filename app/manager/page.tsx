@@ -12,11 +12,11 @@ import {
   Building2,
   Target,
 } from 'lucide-react';
-import StatCard from '@/app/components/manager/StatCard';
-import SimpleChart from '@/app/components/manager/SimpleChart';
-import TransactionCard from '@/app/components/manager/TransactionCard';
-import SummaryCard from '@/app/components/manager/SummaryCard';
-import QuickActionButton from '@/app/components/manager/QuickActionButton';
+import StatCard from '@/app/components/workspace/StatCard';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
+import TransactionCard from '@/app/components/workspace/TransactionCard';
+import SummaryCard from '@/app/components/workspace/SummaryCard';
+import QuickActionButton from '@/app/components/workspace/QuickActionButton';
 import { businessClient } from '@/app/lib/apiClients';
 import type { PortfolioDashboardDto } from '@/app/lib/clients/businessClient';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
@@ -104,7 +104,8 @@ function mapDashboardTransactions(transactions: PortfolioDashboardDto['recent_tr
 }
 
 function money(value: number) {
-  return `$${Math.abs(value).toLocaleString()}.00`;
+  const sign = value < 0 ? '-' : '';
+  return `${sign}$${Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function percent(numerator: number, denominator: number) {
@@ -147,7 +148,7 @@ export default function ManagerDashboardPage() {
 
   if (!managerBusiness) {
     if (loading) {
-      return <BrandLoadingScreen title="Loading manager workspace" subtitle="Syncing the assigned business and reports." />;
+      return <BrandLoadingScreen title="Loading manager workspace" />;
     }
 
     return (
@@ -272,7 +273,7 @@ export default function ManagerDashboardPage() {
           items={[
             { label: 'Gross Income', value: money(stats.income), color: 'text-green-600' },
             { label: 'Total Expenses', value: money(stats.expenses), color: 'text-red-600' },
-            { label: 'Net Profit', value: money(stats.profit), color: 'text-green-600' },
+            { label: 'Net Profit', value: money(stats.profit), color: stats.profit >= 0 ? 'text-green-600' : 'text-red-600' },
             { label: 'Profit Margin', value: stats.profitMargin, color: 'text-slate-900' },
           ]}
           footer={`Updated today for ${managerBusiness.businessName || managerBusiness.name}`}

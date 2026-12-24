@@ -1,28 +1,529 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   AccPlan "Ledger" design system
+   --------------------------------------------------------------------------
+   The palette is remapped at the theme level so every existing utility
+   (slate-*, green-*, red-*, amber-*, ...) speaks the same accounting language:
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+   ink     neutrals with a faint ledger-green cast   (slate / gray / zinc)
+   ledger  money in, profit, "in the black"          (green)
+   jade    secondary money green for gradients       (emerald / teal)
+   debit   money out, losses, "in the red"           (red / rose)
+   gold    totals, highlights, premium               (amber / yellow / orange)
+   ballpen informational ink blue                    (blue / sky / indigo)
+   plum    rare accent                               (purple / violet)
+   ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* --background: rgb(150, 145, 145); */
-    --foreground: #ededed;
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f3f5ef;
+  --color-paper-deep: #e9ede4;
+  --color-ruling: #d7e2d6;
+  --color-margin: #e7a49b;
+
+  --color-credit: #15794d;
+  --color-debit: #b02f23;
+  --color-asset: #15794d;
+  --color-liability: #a5721b;
+  --color-equity: #31509f;
+
+  --color-ink-50: #f5f7f6;
+  --color-ink-100: #ebefed;
+  --color-ink-200: #d9e0dc;
+  --color-ink-300: #bcc7c1;
+  --color-ink-400: #8c9a93;
+  --color-ink-500: #64736b;
+  --color-ink-600: #4b5953;
+  --color-ink-700: #3a4641;
+  --color-ink-800: #26302c;
+  --color-ink-900: #17201c;
+  --color-ink-950: #0c1310;
+
+  --color-slate-50: #f5f7f6;
+  --color-slate-100: #ebefed;
+  --color-slate-200: #d9e0dc;
+  --color-slate-300: #bcc7c1;
+  --color-slate-400: #8c9a93;
+  --color-slate-500: #64736b;
+  --color-slate-600: #4b5953;
+  --color-slate-700: #3a4641;
+  --color-slate-800: #26302c;
+  --color-slate-900: #17201c;
+  --color-slate-950: #0c1310;
+
+  --color-gray-50: #f5f7f6;
+  --color-gray-100: #ebefed;
+  --color-gray-200: #d9e0dc;
+  --color-gray-300: #bcc7c1;
+  --color-gray-400: #8c9a93;
+  --color-gray-500: #64736b;
+  --color-gray-600: #4b5953;
+  --color-gray-700: #3a4641;
+  --color-gray-800: #26302c;
+  --color-gray-900: #17201c;
+  --color-gray-950: #0c1310;
+
+  --color-zinc-50: #f5f7f6;
+  --color-zinc-100: #ebefed;
+  --color-zinc-200: #d9e0dc;
+  --color-zinc-300: #bcc7c1;
+  --color-zinc-400: #8c9a93;
+  --color-zinc-500: #64736b;
+  --color-zinc-600: #4b5953;
+  --color-zinc-700: #3a4641;
+  --color-zinc-800: #26302c;
+  --color-zinc-900: #17201c;
+  --color-zinc-950: #0c1310;
+
+  --color-ledger-50: #ecf8f1;
+  --color-ledger-100: #d3efdf;
+  --color-ledger-200: #a8dfc1;
+  --color-ledger-300: #74c99d;
+  --color-ledger-400: #43ae7a;
+  --color-ledger-500: #22935f;
+  --color-ledger-600: #15794d;
+  --color-ledger-700: #12613f;
+  --color-ledger-800: #114d34;
+  --color-ledger-900: #0e3f2b;
+  --color-ledger-950: #062418;
+
+  --color-green-50: #ecf8f1;
+  --color-green-100: #d3efdf;
+  --color-green-200: #a8dfc1;
+  --color-green-300: #74c99d;
+  --color-green-400: #43ae7a;
+  --color-green-500: #22935f;
+  --color-green-600: #15794d;
+  --color-green-700: #12613f;
+  --color-green-800: #114d34;
+  --color-green-900: #0e3f2b;
+  --color-green-950: #062418;
+
+  --color-emerald-50: #eaf8f5;
+  --color-emerald-100: #cdefe7;
+  --color-emerald-200: #9ddfd0;
+  --color-emerald-300: #66c8b3;
+  --color-emerald-400: #36ad95;
+  --color-emerald-500: #17927b;
+  --color-emerald-600: #0e7765;
+  --color-emerald-700: #0e5f52;
+  --color-emerald-800: #0f4c43;
+  --color-emerald-900: #0e3f38;
+  --color-emerald-950: #052420;
+
+  --color-teal-50: #eaf8f5;
+  --color-teal-100: #cdefe7;
+  --color-teal-200: #9ddfd0;
+  --color-teal-300: #66c8b3;
+  --color-teal-400: #36ad95;
+  --color-teal-500: #17927b;
+  --color-teal-600: #0e7765;
+  --color-teal-700: #0e5f52;
+  --color-teal-800: #0f4c43;
+  --color-teal-900: #0e3f38;
+  --color-teal-950: #052420;
+
+  --color-red-50: #fdf1f0;
+  --color-red-100: #fbe0dd;
+  --color-red-200: #f6c2bc;
+  --color-red-300: #ee978e;
+  --color-red-400: #e1675c;
+  --color-red-500: #cc4436;
+  --color-red-600: #b02f23;
+  --color-red-700: #92261d;
+  --color-red-800: #78231c;
+  --color-red-900: #64221c;
+  --color-red-950: #370e0a;
+
+  --color-rose-50: #fdf1f0;
+  --color-rose-100: #fbe0dd;
+  --color-rose-200: #f6c2bc;
+  --color-rose-300: #ee978e;
+  --color-rose-400: #e1675c;
+  --color-rose-500: #cc4436;
+  --color-rose-600: #b02f23;
+  --color-rose-700: #92261d;
+  --color-rose-800: #78231c;
+  --color-rose-900: #64221c;
+  --color-rose-950: #370e0a;
+
+  --color-debit-50: #fdf1f0;
+  --color-debit-100: #fbe0dd;
+  --color-debit-200: #f6c2bc;
+  --color-debit-300: #ee978e;
+  --color-debit-400: #e1675c;
+  --color-debit-500: #cc4436;
+  --color-debit-600: #b02f23;
+  --color-debit-700: #92261d;
+  --color-debit-800: #78231c;
+  --color-debit-900: #64221c;
+  --color-debit-950: #370e0a;
+
+  --color-gold-50: #fbf7ea;
+  --color-gold-100: #f5eccb;
+  --color-gold-200: #ebd897;
+  --color-gold-300: #dfbf5e;
+  --color-gold-400: #d3a93a;
+  --color-gold-500: #c08f23;
+  --color-gold-600: #a5721b;
+  --color-gold-700: #855619;
+  --color-gold-800: #6e461b;
+  --color-gold-900: #5d3b1a;
+  --color-gold-950: #351e0a;
+
+  --color-amber-50: #fbf7ea;
+  --color-amber-100: #f5eccb;
+  --color-amber-200: #ebd897;
+  --color-amber-300: #dfbf5e;
+  --color-amber-400: #d3a93a;
+  --color-amber-500: #c08f23;
+  --color-amber-600: #a5721b;
+  --color-amber-700: #855619;
+  --color-amber-800: #6e461b;
+  --color-amber-900: #5d3b1a;
+  --color-amber-950: #351e0a;
+
+  --color-yellow-50: #fbf7ea;
+  --color-yellow-100: #f5eccb;
+  --color-yellow-200: #ebd897;
+  --color-yellow-300: #dfbf5e;
+  --color-yellow-400: #d3a93a;
+  --color-yellow-500: #c08f23;
+  --color-yellow-600: #a5721b;
+  --color-yellow-700: #855619;
+  --color-yellow-800: #6e461b;
+  --color-yellow-900: #5d3b1a;
+  --color-yellow-950: #351e0a;
+
+  --color-orange-50: #fbf7ea;
+  --color-orange-100: #f5eccb;
+  --color-orange-200: #ebd897;
+  --color-orange-300: #dfbf5e;
+  --color-orange-400: #d3a93a;
+  --color-orange-500: #c08f23;
+  --color-orange-600: #a5721b;
+  --color-orange-700: #855619;
+  --color-orange-800: #6e461b;
+  --color-orange-900: #5d3b1a;
+  --color-orange-950: #351e0a;
+
+  --color-blue-50: #eff4fb;
+  --color-blue-100: #dce6f6;
+  --color-blue-200: #bbcdee;
+  --color-blue-300: #8eabe1;
+  --color-blue-400: #6185d0;
+  --color-blue-500: #4166bd;
+  --color-blue-600: #31509f;
+  --color-blue-700: #2a4181;
+  --color-blue-800: #26386a;
+  --color-blue-900: #243159;
+  --color-blue-950: #171e38;
+
+  --color-sky-50: #eff4fb;
+  --color-sky-100: #dce6f6;
+  --color-sky-200: #bbcdee;
+  --color-sky-300: #8eabe1;
+  --color-sky-400: #6185d0;
+  --color-sky-500: #4166bd;
+  --color-sky-600: #31509f;
+  --color-sky-700: #2a4181;
+  --color-sky-800: #26386a;
+  --color-sky-900: #243159;
+  --color-sky-950: #171e38;
+
+  --color-indigo-50: #eff4fb;
+  --color-indigo-100: #dce6f6;
+  --color-indigo-200: #bbcdee;
+  --color-indigo-300: #8eabe1;
+  --color-indigo-400: #6185d0;
+  --color-indigo-500: #4166bd;
+  --color-indigo-600: #31509f;
+  --color-indigo-700: #2a4181;
+  --color-indigo-800: #26386a;
+  --color-indigo-900: #243159;
+  --color-indigo-950: #171e38;
+
+  --color-purple-50: #f7f2f8;
+  --color-purple-100: #eee3f1;
+  --color-purple-200: #ddc8e3;
+  --color-purple-300: #c4a1cd;
+  --color-purple-400: #a675b2;
+  --color-purple-500: #8a5697;
+  --color-purple-600: #72427d;
+  --color-purple-700: #5e3667;
+  --color-purple-800: #4f2f56;
+  --color-purple-900: #432a49;
+  --color-purple-950: #28142c;
+
+  --color-violet-50: #f7f2f8;
+  --color-violet-100: #eee3f1;
+  --color-violet-200: #ddc8e3;
+  --color-violet-300: #c4a1cd;
+  --color-violet-400: #a675b2;
+  --color-violet-500: #8a5697;
+  --color-violet-600: #72427d;
+  --color-violet-700: #5e3667;
+  --color-violet-800: #4f2f56;
+  --color-violet-900: #432a49;
+  --color-violet-950: #28142c;
+
+  --ease-ledger: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-ledger) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-page: page-in 0.45s var(--ease-ledger) both;
+  --animate-pop: pop-in 0.35s var(--ease-stamp) both;
+  --animate-stamp: stamp 0.75s var(--ease-stamp) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-ticker: ticker 50s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-draw: draw 1.6s var(--ease-ledger) both;
+  --animate-grow-x: grow-x 1.1s var(--ease-ledger) both;
+  --animate-grow-y: grow-y 0.9s var(--ease-ledger) both;
+  --animate-type-line: type-line 0.55s var(--ease-ledger) both;
+  --animate-ink-pulse: ink-pulse 2.4s ease-out infinite;
+  --animate-sheen: sheen 3.6s ease-in-out infinite;
+  --animate-tilt-in: tilt-in 1s var(--ease-ledger) both;
+  --animate-shake: shake 0.42s ease-in-out both;
+  --animate-slide-in-left: slide-in-left 0.35s var(--ease-ledger) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.95) translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes stamp {
+    0% { opacity: 0; transform: scale(2.4) rotate(-14deg); filter: blur(2px); }
+    55% { opacity: 1; transform: scale(0.92) rotate(-9deg); filter: none; }
+    75% { transform: scale(1.04) rotate(-10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes grow-y {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes type-line {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+  @keyframes ink-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 10px transparent; }
+  }
+  @keyframes sheen {
+    0%, 55% { transform: translateX(-130%) skewX(-18deg); }
+    100% { transform: translateX(260%) skewX(-18deg); }
+  }
+  @keyframes tilt-in {
+    from { opacity: 0; transform: perspective(1200px) rotateX(12deg) translateY(36px) scale(0.97); }
+    to { opacity: 1; transform: perspective(1200px) rotateX(0) translateY(0) scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Staggered entrances: `anim-delay-150` sets animation-delay: 150ms. */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* Ruled ledger paper. */
+@utility bg-ledger-paper {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in oklab, var(--color-ruling) 75%, transparent) 31px,
+    color-mix(in oklab, var(--color-ruling) 75%, transparent) 32px
+  );
+}
+
+/* The double red margin rule of an accounting pad. */
+@utility bg-ledger-margin {
+  background-image: linear-gradient(
+    to right,
+    transparent 0 56px,
+    color-mix(in oklab, var(--color-margin) 75%, transparent) 56px 57px,
+    transparent 57px 60px,
+    color-mix(in oklab, var(--color-margin) 60%, transparent) 60px 61px,
+    transparent 61px
+  );
+}
+
+/* Fine graph-paper grid for dark panels. */
+@utility bg-ledger-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Same grid in ink, for light surfaces. */
+@utility bg-ledger-grid-ink {
+  background-image:
+    linear-gradient(to right, rgb(23 32 28 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 32 28 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Torn receipt edge along the bottom of an element. */
+@utility edge-receipt {
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+
+/* Gold-leaf text for totals and emphasis. */
+@utility text-gold-leaf {
+  background: linear-gradient(100deg, #dfbf5e, #c08f23 40%, #f5eccb 55%, #c08f23 75%, #dfbf5e);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skeleton placeholder with a soft shimmer. */
+@utility skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #ebefed 0%, #f5f7f6 50%, #ebefed 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Card surface used across the workspace. */
+@utility surface {
+  border-radius: 1rem;
+  border: 1px solid var(--color-ink-200);
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgb(23 32 28 / 0.04), 0 12px 32px -18px rgb(23 32 28 / 0.28);
+}
+
+@layer base {
+  :root {
+    --background: var(--color-paper);
+    --foreground: var(--color-ink-900);
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  /* Money columns line up like a printed ledger. */
+  table,
+  .figures {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: rgb(223 191 94 / 0.45);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ledger-500);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+}
+
+/* Workspace pages fade up on every navigation (the wrapper is keyed by path). */
+[data-page-enter] {
+  animation: var(--animate-page);
+}
+
+/* Cards inside a page cascade in. */
+[data-stagger] > * {
+  animation: var(--animate-fade-up);
+}
+[data-stagger] > *:nth-child(2) { animation-delay: 60ms; }
+[data-stagger] > *:nth-child(3) { animation-delay: 120ms; }
+[data-stagger] > *:nth-child(4) { animation-delay: 180ms; }
+[data-stagger] > *:nth-child(5) { animation-delay: 240ms; }
+[data-stagger] > *:nth-child(6) { animation-delay: 300ms; }
+[data-stagger] > *:nth-child(n + 7) { animation-delay: 340ms; }
+
+/* Recharts: ink tooltips and softer axes everywhere. */
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

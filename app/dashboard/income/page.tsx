@@ -1,13 +1,15 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, Plus, TrendingUp, BadgeCheck, Clock3 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { businessClient } from '@/app/lib/apiClients';
 const currentOwnerId = 5;
 
@@ -236,20 +238,20 @@ function IncomePageContent() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard
           title="Total Income"
-          value={`$${totalIncome.toFixed(2)}`}
+          value={formatMoney(totalIncome)}
           description="All sources"
           icon={TrendingUp}
           trend={{ value: 15, isPositive: true }}
         />
         <StatCard
           title="Completed Income"
-          value={`$${completedIncome.toFixed(2)}`}
+          value={formatMoney(completedIncome)}
           description="Received"
           icon={BadgeCheck}
         />
         <StatCard
           title="Pending Income"
-          value={`$${pendingIncome.toFixed(2)}`}
+          value={formatMoney(pendingIncome)}
           description="Awaiting payment"
           icon={Clock3}
         />
@@ -315,7 +317,7 @@ function IncomePageContent() {
                 key: 'amount',
                 label: 'Amount',
                 align: 'right',
-                render: (value) => <span className="text-green-600 font-bold">+${value.toFixed(2)}</span>,
+                render: (value) => <span className="text-green-600 font-bold">+{formatMoney(value)}</span>,
               },
               {
                 key: 'status',
@@ -366,7 +368,7 @@ function IncomePageContent() {
             { label: 'Consulting', value: '$8,500.00', color: 'text-slate-900' },
             { label: 'Sales', value: '$6,200.00', color: 'text-slate-900' },
             { label: 'Services', value: '$5,300.00', color: 'text-slate-900' },
-            { label: 'Total', value: `$${totalIncome.toFixed(2)}`, color: 'text-green-600' },
+            { label: 'Total', value: formatMoney(totalIncome), color: 'text-green-600' },
           ]}
           footer="Updated today"
         /> */}
@@ -377,7 +379,7 @@ function IncomePageContent() {
 
 export default function IncomePage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading income" subtitle="Preparing income records for the selected business." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading income" />}>
       <IncomePageContent />
     </Suspense>
   );

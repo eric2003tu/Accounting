@@ -17,9 +17,9 @@ import {
   Wallet,
 } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
 import { businessClient } from '@/app/lib/apiClients';
 
 const currentOwnerId = 5;
@@ -938,7 +938,7 @@ function LoansPageContent() {
 
 export default function DashboardLoansPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading loans" subtitle="Preparing loan accounts and repayment schedules." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading loans" />}>
       <LoansPageContent />
     </Suspense>
   );

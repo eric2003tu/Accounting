@@ -1,5 +1,7 @@
 'use client';
 
+import { formatNumber } from '@/app/lib/format';
+
 import React, { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -400,19 +402,19 @@ export default function AddIncomePage() {
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Net Amount</p>
                   <p className="mt-1 text-base font-semibold text-slate-900">
-                    {netAmount.toFixed(2)} {currency}
+                    {formatNumber(netAmount, 2)} {currency}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Tax Amount</p>
                   <p className="mt-1 text-base font-semibold text-green-700">
-                    {taxAmount.toFixed(2)} {currency}
+                    {formatNumber(taxAmount, 2)} {currency}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">Total</p>
                   <p className="mt-1 text-base font-semibold text-slate-900">
-                    {totalWithTax.toFixed(2)} {currency}
+                    {formatNumber(totalWithTax, 2)} {currency}
                   </p>
                 </div>
               </div>

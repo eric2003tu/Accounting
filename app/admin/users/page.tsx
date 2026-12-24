@@ -4,8 +4,8 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Users, UserCheck, UserX } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import DeleteConfirmationModal from '@/app/components/admin/DeleteConfirmationModal';
 import usersClient from '@/app/lib/clients/usersClient';
 import type { UserDto } from '@/app/lib/types';
@@ -65,7 +65,7 @@ export default function AdminUsersPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading users" subtitle="Fetching user accounts and access records." />;
+    return <BrandLoadingScreen title="Loading users" />;
   }
 
   const active = users.filter((item) => item.status === 'Active').length;

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { FileSearch, ShieldAlert, CheckCircle2 } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const logs = [
   { id: 1, timestamp: '2026-04-10 08:24', actor: 'Eric T.', event: 'Updated role policy', source: 'Admin Console', severity: 'Info' },

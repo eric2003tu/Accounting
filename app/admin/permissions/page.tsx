@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { KeyRound, ShieldCheck, ShieldAlert } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const permissions = [
   { id: 1, name: 'users.manage', module: 'Users', assignedRoles: 2, level: 'Critical', reviewedAt: '2026-04-01' },

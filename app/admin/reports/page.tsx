@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { ChartColumn, FileText, BadgeCheck } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import reportsClient from '@/app/lib/clients/reportsClient';
 
 type UiReport = {
@@ -52,7 +52,7 @@ export default function AdminReportsPage() {
   }, []);
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading reports" subtitle="Fetching governance and platform performance reports." />;
+    return <BrandLoadingScreen title="Loading reports" />;
   }
 
   const ready = reports.filter((item) => item.status === 'Ready').length;

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { CircleDollarSign, ReceiptText, AlertTriangle } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const billingItems = [
   { id: 1, tenant: 'Acme Holdings', plan: 'Enterprise', amount: 3200, cycle: 'Monthly', status: 'Paid', dueDate: '2026-04-01' },

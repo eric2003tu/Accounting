@@ -1,5 +1,7 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { salesClient } from '@/app/lib/apiClients';
 import Link from 'next/link';
@@ -45,7 +47,7 @@ const paymentMethods = ['Cash', 'Bank Transfer', 'Mobile Money', 'Credit Card', 
 const taxRates = [0, 5, 7.5, 10, 12.5, 15, 18, 20];
 
 function money(value: number) {
-  return `$${value.toFixed(2)}`;
+  return formatMoney(value);
 }
 
 export default function SalesCreateForm({

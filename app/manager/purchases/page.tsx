@@ -18,7 +18,7 @@ export default function PurchasesPage() {
     : [];
 
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading purchases" subtitle="Preparing purchase records for your assigned business." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading purchases" />}>
       <PurchasesBoard
         role="manager"
         routeBase="/manager/purchases"

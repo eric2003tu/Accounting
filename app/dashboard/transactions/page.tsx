@@ -1,12 +1,14 @@
 'use client';
 
+import { formatMoney } from '@/app/lib/format';
+
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, Plus, Filter, Receipt, TrendingUp, Wallet } from 'lucide-react';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 import { businessClient } from '@/app/lib/apiClients';
 
 const currentOwnerId = 5;
@@ -471,25 +473,25 @@ function TransactionsPageContent() {
         />
         <StatCard
           title="Total Income"
-          value={`$${totalIncome.toFixed(2)}`}
+          value={formatMoney(totalIncome)}
           description="All received amounts"
           icon={TrendingUp}
         />
         {/* <StatCard
           title="Total Expenses"
-          value={`$${totalExpenses.toFixed(2)}`}
+          value={formatMoney(totalExpenses)}
           description="All outgoing amounts"
           icon={Wallet}
         /> */}
         <StatCard
           title="Money Borrowed"
-          value={`$${totalMoneyBorrowed.toFixed(2)}`}
+          value={formatMoney(totalMoneyBorrowed)}
           description="Loans received"
           icon={TrendingUp}
         />
         <StatCard
           title="Money Lent"
-          value={`$${totalMoneyLent.toFixed(2)}`}
+          value={formatMoney(totalMoneyLent)}
           description="Loans given"
           icon={Wallet}
         />
@@ -498,7 +500,7 @@ function TransactionsPageContent() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <StatCard
           title="Net Loan Position"
-          value={`$${Math.abs(netLoanPosition).toFixed(2)}`}
+          value={formatMoney(Math.abs(netLoanPosition))}
           description={netLoanPosition >= 0 ? 'More borrowed than lent' : 'More lent than borrowed'}
           icon={Receipt}
         />
@@ -613,7 +615,7 @@ function TransactionsPageContent() {
                       : 'text-red-600'
                 }`}
               >
-                {row.transactionType === 'income' || row.transactionType === 'loan_received' ? '+' : '-'}${value.toFixed(2)}
+                {row.transactionType === 'income' || row.transactionType === 'loan_received' ? '+' : '-'}{formatMoney(value)}
               </span>
             ),
           },
@@ -623,7 +625,7 @@ function TransactionsPageContent() {
             align: 'right',
             render: (value) => (
               <span className={value > 0 ? 'font-semibold text-purple-700' : 'text-slate-400'}>
-                {value > 0 ? `$${value.toFixed(2)}` : '-'}
+                {value > 0 ? formatMoney(value) : '-'}
               </span>
             ),
           },
@@ -701,7 +703,7 @@ function TransactionsPageContent() {
 
 export default function TransactionsPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading transactions" subtitle="Preparing cashflow and journal activity for the selected business." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading transactions" />}>
       <TransactionsPageContent />
     </Suspense>
   );

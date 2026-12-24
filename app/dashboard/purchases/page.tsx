@@ -28,7 +28,7 @@ export default function PurchasesPage() {
     return () => { mounted = false; };
   }, []);
 
-  if (loading) return <BrandLoadingScreen title="Loading purchases" subtitle="Preparing purchase records for the selected business." />;
+  if (loading) return <BrandLoadingScreen title="Loading purchases" />;
 
   return (
     <PurchasesBoard

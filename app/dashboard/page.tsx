@@ -11,10 +11,10 @@ import {
   ArrowDownLeft,
   Building2,
 } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import SimpleChart from '@/app/components/dashboard/SimpleChart';
-import TransactionCard from '@/app/components/dashboard/TransactionCard';
-import SummaryCard from '@/app/components/dashboard/SummaryCard';
+import StatCard from '@/app/components/workspace/StatCard';
+import SimpleChart from '@/app/components/workspace/SimpleChart';
+import TransactionCard from '@/app/components/workspace/TransactionCard';
+import SummaryCard from '@/app/components/workspace/SummaryCard';
 import { businessClient } from '@/app/lib/apiClients';
 import type { PortfolioDashboardDto } from '@/app/lib/clients/businessClient';
 import BrandLoadingScreen from '@/app/components/BrandLoadingScreen';
@@ -201,7 +201,7 @@ export default function DashboardPage() {
     : [];
 
   if (loading) {
-    return <BrandLoadingScreen title="Loading dashboard" subtitle="Preparing your business workspace and synchronizing records." />;
+    return <BrandLoadingScreen title="Loading dashboard" />;
   }
 
   return (
@@ -218,9 +218,9 @@ export default function DashboardPage() {
           </div>
 
           <div className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 lg:max-w-md">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Live portfolio feed</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Across your portfolio</p>
             <p className="mt-2 text-sm text-slate-700">
-              Metrics, cash flow, and recent transactions are pulled from the owner dashboard endpoint.
+              Income, expenses and cash for every business you own, updated as each entry is posted.
             </p>
             <Link
               href="/dashboard/businesses"
@@ -235,7 +235,7 @@ export default function DashboardPage() {
       <div>
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold text-slate-900">Key Metrics</h2>
-          <span className="text-sm text-slate-500">Updated from /business/owned/dashboard</span>
+          <span className="text-sm text-slate-500">All businesses you own</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {statCards.map((card: PortfolioDashboardDto['stat_cards'][number]) => (
@@ -268,7 +268,7 @@ export default function DashboardPage() {
             ))
           ) : (
             <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-              No recent portfolio transactions were returned by the API.
+              No transactions yet. Record a sale or an expense and it will appear here.
             </div>
           )}
         </div>
@@ -284,7 +284,7 @@ export default function DashboardPage() {
             {
               label: 'Net Profit',
               value: money(toNumber(ownedDashboardState.net_profit)),
-              color: 'text-red-600',
+              color: toNumber(ownedDashboardState.net_profit) >= 0 ? 'text-green-600' : 'text-red-600',
             },
             {
               label: 'Account Balance',
@@ -293,7 +293,7 @@ export default function DashboardPage() {
             },
             { label: 'Profit Margin', value: percent(toNumber(ownedDashboardState.net_profit), toNumber(ownedDashboardState.total_income)), color: 'text-green-600' },
           ]}
-          footer="Updated live from the owner's portfolio dashboard"
+          footer="Totals across every business you own"
         />
       </div>
 

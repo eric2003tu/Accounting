@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { Server, Cpu, ShieldCheck } from 'lucide-react';
-import StatCard from '@/app/components/dashboard/StatCard';
-import DataTable from '@/app/components/dashboard/DataTable';
+import StatCard from '@/app/components/workspace/StatCard';
+import DataTable from '@/app/components/workspace/DataTable';
 
 const services = [
   { id: 1, service: 'API Gateway', region: 'eu-west-1', status: 'Healthy', latency: '82ms', incidents: 0 },

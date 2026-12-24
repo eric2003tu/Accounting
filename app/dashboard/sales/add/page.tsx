@@ -32,7 +32,7 @@ function AddSalePageContent() {
     return () => { mounted = false; };
   }, []);
 
-  if (loading) return <BrandLoadingScreen title="Loading sale form" subtitle="Preparing the sales entry form and business list." />;
+  if (loading) return <BrandLoadingScreen title="Loading sale form" />;
 
   const safeDefaultBusinessId = businessOptions.some((item) => item.id === initialBusinessId) ? initialBusinessId : businessOptions[0]?.id ?? '';
 
@@ -49,7 +49,7 @@ function AddSalePageContent() {
 
 export default function AddSalePage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Loading sale form" subtitle="Preparing the sales entry form and business list." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Loading sale form" />}>
       <AddSalePageContent />
     </Suspense>
   );

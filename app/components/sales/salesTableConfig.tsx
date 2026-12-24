@@ -1,5 +1,7 @@
 'use client';
 
+import { formatNumber } from '@/app/lib/format';
+
 import React from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { type SaleRecord } from '@/app/lib/salesData';
@@ -68,7 +70,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },
@@ -78,7 +80,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },
@@ -86,7 +88,7 @@ export const buildSalesColumns = ({
     key: 'subtotal',
     label: 'Subtotal',
     align: 'right',
-    render: (value, row) => <span className="font-semibold text-slate-900">{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span className="font-semibold text-slate-900">{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'discountRate',
@@ -98,7 +100,7 @@ export const buildSalesColumns = ({
     key: 'discountAmount',
     label: 'Discount',
     align: 'right',
-    render: (value, row) => <span>{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span>{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'taxRate',
@@ -110,25 +112,25 @@ export const buildSalesColumns = ({
     key: 'taxAmount',
     label: 'Tax',
     align: 'right',
-    render: (value, row) => <span>{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span>{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'shippingFee',
     label: 'Shipping',
     align: 'right',
-    render: (value, row) => <span>{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span>{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'totalAmount',
     label: 'Total',
     align: 'right',
-    render: (value, row) => <span className="font-semibold text-slate-900">{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span className="font-semibold text-slate-900">{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'paidAmount',
     label: 'Paid',
     align: 'right',
-    render: (value, row) => <span className="font-semibold text-emerald-700">{row.currency} {value.toFixed(2)}</span>,
+    render: (value, row) => <span className="font-semibold text-emerald-700">{row.currency} {formatNumber(value, 2)}</span>,
   },
   {
     key: 'balanceDue',
@@ -136,7 +138,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span className={value > 0 ? 'font-semibold text-amber-700' : 'font-semibold text-emerald-700'}>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },
@@ -166,7 +168,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span className={row.saleType === 'Loan Sale' ? 'font-semibold text-purple-700' : 'text-slate-400'}>
-        {value > 0 ? `${row.currency} ${value.toFixed(2)}` : '-'}
+        {value > 0 ? `${row.currency} ${formatNumber(value, 2)}` : '-'}
       </span>
     ),
   },
@@ -182,7 +184,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span className={row.saleType === 'Loan Sale' ? 'font-semibold text-purple-700' : 'text-slate-400'}>
-        {value > 0 ? `${row.currency} ${value.toFixed(2)}` : '-'}
+        {value > 0 ? `${row.currency} ${formatNumber(value, 2)}` : '-'}
       </span>
     ),
   },
@@ -203,7 +205,7 @@ export const buildSalesColumns = ({
     align: 'right',
     render: (value, row) => (
       <span className={value >= 0 ? 'font-semibold text-green-700' : 'font-semibold text-red-700'}>
-        {row.currency} {value.toFixed(2)}
+        {row.currency} {formatNumber(value, 2)}
       </span>
     ),
   },

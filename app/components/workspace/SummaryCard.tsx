@@ -13,28 +13,23 @@ interface SummaryCardProps {
   footer?: string;
 }
 
-export default function SummaryCard({
-  title,
-  items,
-  className = '',
-  footer,
-}: SummaryCardProps) {
+/** A small statement: dotted leaders between label and figure, ruled like ledger paper. */
+export default function SummaryCard({ title, items, className = '', footer }: SummaryCardProps) {
   return (
-    <div className={`rounded-lg border border-slate-200 bg-white p-6 ${className}`}>
-      <h3 className="text-lg font-semibold text-slate-900 mb-4">{title}</h3>
-
-      <div className="space-y-3">
-        {items.map((item, idx) => (
-          <div key={idx} className="flex items-center justify-between pb-3 border-b border-slate-200 last:border-0 last:pb-0">
-            <p className="text-sm text-slate-600">{item.label}</p>
-            <p className={`text-base font-bold ${item.color || 'text-slate-900'}`}>
-              {item.value}
-            </p>
+    <div className={`surface relative overflow-hidden ${className}`}>
+      <div className="border-b border-ink-100 bg-ledger-950 px-6 py-4 text-paper">
+        <h3 className="font-display text-lg font-semibold">{title}</h3>
+      </div>
+      <div className="bg-ledger-paper bg-ledger-margin px-6 py-2 pl-[76px]">
+        {items.map((item, index) => (
+          <div key={item.label} className="flex h-8 items-end gap-2 animate-type-line" style={{ animationDelay: `${index * 90}ms` }}>
+            <p className="text-sm text-ink-600">{item.label}</p>
+            <span className="mb-1.5 flex-1 border-b border-dotted border-ink-300" aria-hidden />
+            <p className={`figures font-mono text-sm font-semibold ${item.color || 'text-ink-900'}`}>{item.value}</p>
           </div>
         ))}
       </div>
-
-      {footer && <p className="text-xs text-slate-500 mt-4 pt-4 border-t border-slate-200">{footer}</p>}
+      {footer && <p className="border-t border-ink-100 bg-white px-6 py-3 text-xs text-ink-500">{footer}</p>}
     </div>
   );
 }

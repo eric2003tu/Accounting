@@ -16,7 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import ReportSummaryStats from './ReportSummaryStats';
-import { type ReportDefinition } from '@/app/dashboard/reports/reportData';
+import { type ReportDefinition } from '@/app/lib/reportData';
 
 type MonetaryLine = {
   label: string;
@@ -125,6 +125,8 @@ type ReportTemplate =
 type ReportDetailViewProps = {
   report: ReportDefinition;
   businessName: string;
+  /** Workspace the report belongs to, for the back link. */
+  basePath?: string;
 };
 
 type CsvTable = {
@@ -249,7 +251,7 @@ function getSummaryStats(report: any, parsedData: any) {
     return [
       { label: 'Entries', value: String(rows.length), description: 'Ledger lines included in the report' },
       { label: 'Sections', value: String(sections.length), description: 'Summary sections in the payload' },
-      { label: 'Status', value: String(parsedData?.status ?? 'Balanced'), description: 'Ledger status supplied by the API' },
+      { label: 'Status', value: String(parsedData?.status ?? 'Balanced'), description: 'Whether debits equal credits' },
     ];
   }
 
@@ -420,7 +422,7 @@ function getApiRenderableLedger(report: any, parsedData: any) {
   return {
     ...report,
     name: report?.name || 'General Ledger',
-    summary: getDisplaySummary(report, parsedData) || 'Detailed ledger activity returned by the API.',
+    summary: getDisplaySummary(report, parsedData) || 'Detailed ledger activity for the period.',
     period: formatDisplayPeriod(report, parsedData),
     rows: payload.rows,
     sections: payload.sections || [],
@@ -437,11 +439,11 @@ function ApiFallbackView({ report, businessName, parsedData }: { report: any; bu
     <section className="rounded-[32px] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] p-6 shadow-[0_20px_50px_rgba(15,23,42,0.08)] sm:p-8">
       <p className="mb-3 text-sm font-semibold text-slate-700">Business: {businessName || payload.business_name || payload.businessName || 'N/A'}</p>
       <div className="border-b border-slate-200 pb-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-700">API Report Payload</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-700">Report details</p>
         <div className="mt-2 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{report.name || normalizeReportType(report.type) || 'Report'}</h2>
-            <p className="mt-1 text-sm text-slate-500">{getDisplaySummary(report, parsedData) || 'Detailed report payload returned by the API.'}</p>
+            <p className="mt-1 text-sm text-slate-500">{getDisplaySummary(report, parsedData) || 'Full breakdown of the figures in this report.'}</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-right shadow-sm">
             <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Type</p>
@@ -1463,7 +1465,7 @@ function TemplateRenderer({ report, businessName }: { report: ReportDefinition; 
   }
 }
 
-export default function ReportDetailView({ report, businessName }: ReportDetailViewProps) {
+export default function ReportDetailView({ report, businessName, basePath = '/dashboard' }: ReportDetailViewProps) {
   const parsedData = parseReportData(report);
   const normalizedType = normalizeReportType(report.type);
   const Icon = getGenericIcon(report.type);
@@ -1487,7 +1489,7 @@ export default function ReportDetailView({ report, businessName }: ReportDetailV
       <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_14px_34px_rgba(15,23,42,0.08)] sm:p-6 lg:flex-row lg:items-end lg:justify-between no-print">
         <div className="space-y-3">
           <Link
-            href="/dashboard/reports"
+            href={`${basePath}/reports`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-green-700"
           >
             <ArrowLeft className="h-4 w-4" />
