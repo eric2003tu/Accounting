@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AccPlan
 
-## Getting Started
+An accounting and business management frontend built with Next.js 16 (App Router), React 19 and Tailwind CSS 4.
 
-First, run the development server:
+There is no backend. Every screen runs on demo data held in the browser: records start from the seed in
+`app/lib/demo/seed.ts` and are saved to `localStorage` by `app/lib/demo/db.ts`, so anything you create, edit,
+approve or delete persists across reloads in that browser.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All seeded accounts use the password `User@12345`. The login page also has one-click buttons for each role.
 
-## Learn More
+| Role    | Email                        | Lands on     |
+| ------- | ---------------------------- | ------------ |
+| Admin   | admin@accplan.com            | `/admin`     |
+| Owner   | eric.tuyishime@accplan.com   | `/dashboard` |
+| Manager | jean.claude@accplan.com      | `/manager`   |
+| Normal  | user@accplan.com             | `/normal`    |
 
-To learn more about Next.js, take a look at the following resources:
+New sign-ups are verified with the one-time code `123456` and start as Normal users. A Normal user can apply to
+become an Owner; when an Admin approves the application, the user is promoted and gets the business they applied with.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path                   | What it holds                                                    |
+| ---------------------- | ---------------------------------------------------------------- |
+| `app/lib/demo/`        | Demo database (`db.ts`) and its seed data (`seed.ts`)            |
+| `app/lib/clients/`     | Data clients used by pages; they read and write the demo database |
+| `app/admin/`           | Platform admin console                                           |
+| `app/dashboard/`       | Business owner workspace                                         |
+| `app/manager/`         | Business manager workspace                                       |
+| `app/normal/`          | Normal user workspace                                            |
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command             | Purpose                    |
+| ------------------- | -------------------------- |
+| `npm run dev`       | Start the dev server       |
+| `npm run build`     | Production build           |
+| `npm run start`     | Serve the production build |
+| `npm run lint`      | ESLint                     |
+| `npm run typecheck` | TypeScript, no emit        |
