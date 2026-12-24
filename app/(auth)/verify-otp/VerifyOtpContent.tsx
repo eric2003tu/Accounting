@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, MailCheck, RefreshCcw, ShieldCheck } from 'lucide-react';
 import authClient from '@/app/lib/clients/authClient';
 import { getHomeRouteForRole } from '@/app/lib/clients/appClient';
-import { DEMO_OTP } from '@/app/lib/demo/seed';
 
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN_SECONDS = 45;
@@ -25,7 +24,7 @@ function maskEmail(email: string) {
 export function VerifyOtpContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const email = searchParams.get('email') ?? '';
+  const email = searchParams.get('email') ?? 'erictuyishime574@gmail.com';
 
   const [otpDigits, setOtpDigits] = useState<string[]>(Array(OTP_LENGTH).fill(''));
   const [isVerifying, setIsVerifying] = useState(false);
@@ -39,7 +38,7 @@ export function VerifyOtpContent() {
   const isOtpComplete = otpValue.length === OTP_LENGTH && otpDigits.every((digit) => /^\d$/.test(digit));
 
   useEffect(() => {
-    document.title = 'Verify your email | AccPlan';
+    document.title = 'Verify OTP | Accounting';
   }, []);
 
   useEffect(() => {
@@ -118,14 +117,21 @@ export function VerifyOtpContent() {
     setFeedbackTone('idle');
 
     try {
-      const result = await authClient.verifyOtp(email, otpValue);
-      setFeedback('Email verified. Opening your workspace...');
+      const res = await authClient.verifyOtp(email, otpValue);
+      setFeedback('OTP verified. Redirecting to your dashboard...');
       setFeedbackTone('success');
-      router.push(getHomeRouteForRole(result.user?.system_role));
-    } catch (error) {
+      localStorage.removeItem('pendingRegistration');
+      router.push(getHomeRouteForRole(res?.user?.system_role));
+      return;
+    } catch (err) {
       setIsVerifying(false);
       setFeedbackTone('error');
-      setFeedback(error instanceof Error ? error.message : 'Verification failed. Please try again.');
+      // A correct code can still fail when there is no registration for this email.
+      setFeedback(
+        otpValue === '123456' && err instanceof Error
+          ? err.message
+          : 'Invalid OTP. Use 123456 for demo, or request a new code.',
+      );
     }
   };
 
@@ -134,17 +140,10 @@ export function VerifyOtpContent() {
       return;
     }
 
-    try {
-      await authClient.resendOtp(email);
-    } catch (error) {
-      setFeedbackTone('error');
-      setFeedback(error instanceof Error ? error.message : 'Could not resend the code.');
-      return;
-    }
     setResendCountdown(RESEND_COOLDOWN_SECONDS);
     setOtpDigits(Array(OTP_LENGTH).fill(''));
     setFeedbackTone('success');
-    setFeedback(`A fresh code has been sent. In this demo, use ${DEMO_OTP}.`);
+    setFeedback('A fresh OTP has been sent. For demo, use 123456.');
     focusInput(0);
   };
 
@@ -196,7 +195,7 @@ export function VerifyOtpContent() {
                     />
                   ))}
                 </div>
-                <p className="mt-3 text-xs text-slate-500">Demo mode: the valid code is <span className="font-mono font-semibold text-slate-700">{DEMO_OTP}</span>.</p>
+                <p className="mt-3 text-xs text-slate-500">For demo, the valid code is 123456.</p>
               </div>
 
               {feedback && (

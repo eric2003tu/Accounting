@@ -16,7 +16,6 @@ export default function GetStartedPage() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -32,16 +31,19 @@ export default function GetStartedPage() {
       password,
     };
 
-    setError('');
     authClient
       .register(payload)
-      .then(({ email: registeredEmail }) => {
-        router.push(`/verify-otp?email=${encodeURIComponent(registeredEmail)}`);
+      .then((res) => {
+        // New accounts confirm their email with a one-time code before signing in.
+        router.push(`/verify-otp?email=${encodeURIComponent(res.email)}`);
       })
       .catch((err) => {
-        setError(err?.message || 'Registration failed. Please try again.');
-        setIsSubmitting(false);
-      });
+        // eslint-disable-next-line no-console
+        console.error(err);
+        // show a minimal alert for now
+        alert(err?.message || 'Registration failed');
+      })
+      .finally(() => setIsSubmitting(false));
   };
 
   return (
@@ -144,12 +146,6 @@ export default function GetStartedPage() {
                 />
                 I agree to the Terms of Service and Privacy Policy.
               </label>
-
-              {error && (
-                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
-                  {error}
-                </p>
-              )}
 
               <button
                 type="submit"

@@ -4,7 +4,7 @@ import { VerifyOtpContent } from './VerifyOtpContent';
 
 export default function VerifyOtpPage() {
   return (
-    <Suspense fallback={<BrandLoadingScreen title="Verifying code" subtitle="Preparing your OTP verification step." />}>
+    <Suspense fallback={<BrandLoadingScreen title="Verifying code" />}>
       <VerifyOtpContent />
     </Suspense>
   );

@@ -1,6 +1,6 @@
-import Hero from "./components/Hero";
-import GrowthSection from "./components/GrowthSection";
-import CapabilitiesSection from "./components/CapabilitiesSection";
+import Hero from "@/app/components/Hero";
+import GrowthSection from "@/app/components/GrowthSection";
+import CapabilitiesSection from "@/app/components/CapabilitiesSection";
 
 export default function Home() {
   return (
